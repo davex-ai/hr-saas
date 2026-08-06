@@ -103,10 +103,11 @@ public class MailService {
 
         HttpEntity<Map<String, Object>> request = new HttpEntity<>(payload, headers);
 
+        log.info("Sending email via Brevo to {} (subject: {})", toEmail, subject);
         try {
-            restTemplate.postForEntity(brevoApiUrl, request, String.class);
+            var response = restTemplate.postForEntity(brevoApiUrl, request, String.class);
+            log.info("Brevo responded {} for {}: {}", response.getStatusCode(), toEmail, response.getBody());
         } catch (RestClientException e) {
             log.error("Failed to send email via Brevo to {}: {}", toEmail, e.getMessage(), e);
-        }
+        }}
     }
-}
